@@ -7,6 +7,13 @@ Maintained by Platform team. One section per release tag on `develop`: v0.1 (wee
 - Working path: browse → cart → COD checkout → stock deducted → email logged → order history → admin dashboard
 - `StarterFlowTest` integration test and CI workflow
 
+## v0.1 — 2026-12-18
+### Added
+- [Cart] Check available stock, including existing cart quantity, before adding a product
+- [Cart] Update cart item quantities with ownership and stock checks; quantity 0 removes the item
+### Fixed
+### Known issues
+
 <!--
 ## v0.1 — YYYY-MM-DD
 ### Added

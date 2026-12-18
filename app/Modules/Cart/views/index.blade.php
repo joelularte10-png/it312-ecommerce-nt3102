@@ -10,15 +10,22 @@
 @else
     <table class="w-full bg-white rounded shadow text-sm">
         <thead class="text-left border-b">
-            <tr><th class="p-3">Product</th><th class="p-3">Price</th><th class="p-3">Qty</th><th class="p-3 text-right">Total</th><th></th></tr>
+            <tr><th class="p-3">Product</th><th class="p-3">Price</th><th class="p-3">Quantity</th><th class="p-3 text-right">Total</th><th></th></tr>
         </thead>
         <tbody>
             @foreach ($items as $item)
                 <tr class="border-b">
                     <td class="p-3">{{ $item->product->name }}</td>
                     <td class="p-3">₱{{ number_format($item->product->price, 2) }}</td>
-                    {{-- TODO (Cart team): quantity input that submits to cart.update --}}
-                    <td class="p-3">{{ $item->quantity }}</td>
+                    <td class="p-3">
+                        <form method="POST" action="{{ route('cart.update', $item) }}" class="flex items-center gap-2">
+                            @csrf
+                            @method('PATCH')
+                            <label for="cart-quantity-{{ $item->id }}" class="sr-only">Quantity for {{ $item->product->name }}</label>
+                            <input id="cart-quantity-{{ $item->id }}" type="number" name="quantity" min="0" step="1" value="{{ $item->quantity }}" class="w-20 border rounded px-2 py-2">
+                            <button type="submit" class="bg-gray-900 text-white rounded px-3 py-2">Update</button>
+                        </form>
+                    </td>
                     <td class="p-3 text-right">₱{{ number_format($item->lineTotal(), 2) }}</td>
                     {{-- TODO (Cart team): remove button that submits to cart.remove --}}
                     <td class="p-3"></td>

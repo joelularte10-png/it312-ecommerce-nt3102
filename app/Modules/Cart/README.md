@@ -23,7 +23,7 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 > - [x] `CartService::getItems()`, `getSubtotal()`, `clear()`
 
 **Your work: Must items (graded)**
-- [ ] 1. Stock check when adding (`CatalogServiceInterface::isAvailable`)
+- [x] 1. Stock check when adding (`CatalogServiceInterface::isAvailable`)
 - [ ] 2. Update quantity, with ownership check
 - [ ] 3. Remove item, with ownership check
 - [ ] 4. Wishlist: add/remove on the product page and a wishlist page + feature tests (stock limit, another user's item gives 403)
@@ -60,13 +60,14 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 | Method | URI | Controller@action | Middleware |
 | --- | --- | --- | --- |
 | GET | `/cart` | `CartController@index` | auth |
-| POST | `/cart/{product}` | `CartController@add` | auth |
+| POST | `/cart/{product}` | `CartController@add` — rejects inactive products and quantities above available stock, including the amount already in the cart | auth |
 
 ## Setup and testing
 - Manual test: log in as `customer@shop.test`, add two products, open `/cart`
-- Automated tests:
+- Automated tests: `php artisan test --filter=CartStockTest`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-18 | Must 1 done: add-to-cart checks the requested total against active product stock and shows an error when unavailable | — | Cart team |
